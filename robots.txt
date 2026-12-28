@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atchyut96379.github.io/My_Portfolio/sitemap.xml

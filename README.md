@@ -1,36 +1,59 @@
-# My Portfolio — Andrapalli Atchyutarao
+# Andrapalli Atchyutarao — Azure Data Engineer Portfolio
 
-Professional portfolio website and freelancing resources.
+Professional portfolio for Azure Data Engineer and Forward Deployed Engineer applications.
 
-## Live site
-
-After GitHub Pages is enabled: **https://atchyut96379.github.io/My_Portfolio/**
+Live site: **https://atchyut96379.github.io/My_Portfolio/**
 
 ## Contact
 
-- Email: atchyut96379@gmail.com
-- Phone: +91 96379 45678
+- Email: atchyut2025@gmail.com
+- Phone: +91 9959469644
 - LinkedIn: https://www.linkedin.com/in/atchyutaraoa
 - GitHub: https://github.com/atchyut96379
+- Location: India
+
+## Resume
+
+Downloadable ATS-friendly resume:
+
+- `assets/Andrapalli_Atchyutarao_Data_Engineer.pdf`
+
+## Local preview
+
+```powershell
+python -m http.server 8080
+```
+
+Open http://localhost:8080
 
 ## Structure
 
 | Path | Purpose |
 |------|---------|
 | `index.html` | Portfolio website |
-| `data-analysis-demo/` | Sample data analysis project |
-| `profile-templates/` | Fiverr, Upwork, LinkedIn copy-paste profiles |
-| `PUBLISH-GUIDE.md` | How to publish and get freelance clients |
+| `css/styles.css` | Light and dark themes, layout, accessibility |
+| `js/main.js` | Theme toggle, mobile navigation, email copy |
+| `assets/` | Resume PDF |
+| `data-analysis-demo/` | Python sales analysis project |
+| `retail-sales-analytics-powerbi/` | Power BI retail analytics documentation |
+| `tests/check_portfolio.py` | Content, SEO, and restriction checks |
 
-## Enable GitHub Pages (fixes 404)
+## Content sources
 
-**Do this once — takes 1 minute:**
+Portfolio copy is taken from the current resume and public GitHub repositories. Experience, certifications, and project capabilities are not invented. Sparse repositories are described only from their published README or source files.
 
-1. Open https://github.com/atchyut96379/My_Portfolio/settings/pages  
-   (You must be signed in to GitHub)
-2. Under **Build and deployment** → **Source**, choose **Deploy from a branch**
-3. **Branch:** `main` → folder **`/ (root)`**
-4. Click **Save**
-5. Wait 2–5 minutes, then open: **https://atchyut96379.github.io/My_Portfolio/**
+## Tests
 
-If you still see 404 after 5 minutes, refresh the page or try in an incognito window.
+```powershell
+python tests/check_portfolio.py
+```
+
+## GitHub Pages
+
+The repository deploys through `.github/workflows/deploy-pages.yml` on pushes to `main`.
+
+If Pages is not enabled:
+
+1. Open https://github.com/atchyut96379/My_Portfolio/settings/pages
+2. Set **Source** to **GitHub Actions**
+3. Re-run the deploy workflow if needed

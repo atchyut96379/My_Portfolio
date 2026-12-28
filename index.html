@@ -2,56 +2,467 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>A. Atchyutarao | Azure Data Engineer</title>
-  <meta name="description" content="A. Atchyutarao — Azure Data Engineer with 8+ years of IT experience in cloud data platforms, Python, SQL, orchestration, and Power BI.">
-  <meta name="theme-color" content="#f7f8fa">
-  <style>
-    :root{--bg:#f7f8fa;--panel:#ffffff;--line:#dbe3eb;--text:#0f172a;--muted:#475569;--accent:#0f766e;--blue:#1e40af}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif;line-height:1.65}a{color:var(--accent);text-underline-offset:4px}a:hover{color:#115e59}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}button{font:inherit}.container{width:min(1100px,calc(100% - 48px));margin:auto}.skip{position:absolute;top:-100px;left:24px;background:var(--accent);color:var(--bg);padding:10px;z-index:20}.skip:focus{top:10px}
-    header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:#fffffff5}.nav{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:78px}.brand{color:var(--text);text-decoration:none;font-weight:700;letter-spacing:-.5px}.brand span{color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:24px}nav a{font-size:14px;color:var(--muted);text-decoration:none}.hero{padding:88px 0 72px;display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;color:var(--accent);margin:0 0 22px}h1{font-size:clamp(40px,5.5vw,66px);letter-spacing:-2.5px;line-height:1.08;margin:0 0 28px}h1 span{color:var(--accent)}.intro{font-size:18px;color:var(--muted);max-width:590px}.role{font-size:15px;color:var(--blue);font-weight:600}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);padding:11px 20px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;color:var(--text);background:transparent;cursor:pointer}.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}.primary:hover{background:#115e59;border-color:#115e59;color:#fff}.side{border:1px solid var(--line);background:var(--panel);padding:28px;border-radius:12px}.side h2{font-size:14px;font-weight:500;color:var(--muted);margin:0 0 26px}.workflow{display:flex;flex-direction:column;gap:0}.step{padding:17px 0;border-top:1px solid var(--line);display:flex;gap:16px}.step span{font-family:monospace;color:var(--accent);font-size:12px;padding-top:4px}.step strong{display:block;font-size:16px}.step p{margin:3px 0 0;color:var(--muted);font-size:13px}.section{padding:64px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:32px}.section-head h2{font-size:30px;letter-spacing:-1px;margin:0}.section-head p{color:var(--muted);font-size:14px;margin:0}.feature{display:grid;grid-template-columns:.75fr 1.25fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.project-mark{padding:32px;background:linear-gradient(145deg,#133844,#17223d);color:#eef4ff;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}.project-mark .big{font-size:clamp(40px,6vw,68px);font-weight:700;letter-spacing:-3px;line-height:1.1}.project-mark small{color:#6bdddf;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.project-copy{padding:32px}h3{font-size:23px;letter-spacing:-.5px;margin:0 0 12px}.project-copy p,.project-copy li{color:var(--muted);font-size:15px}.project-copy ul{padding-left:20px;margin:18px 0 24px}.project-copy li{margin-bottom:8px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.tag{font-size:12px;padding:4px 9px;border-radius:4px;background:#e8f0fa;color:#24476e}.project-link{font-size:14px;font-weight:600}.secondary{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.tile{background:var(--panel);border:1px solid var(--line);padding:28px;border-radius:10px}.tile h3{font-size:20px}.tile p{color:var(--muted);font-size:14px}.label{font-size:11px;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}.more-projects{margin-top:32px}.more-projects h3{font-size:16px;color:var(--muted)}.project-row{display:grid;grid-template-columns:1fr 1.5fr auto;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}.project-row strong{font-size:15px}.project-row p{margin:0;font-size:14px;color:var(--muted)}.project-row a{font-size:14px}.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.skill-group h3{font-size:17px}.skill-group p{font-size:14px;color:var(--muted);margin:6px 0}.about{display:grid;grid-template-columns:1fr 1.5fr;gap:54px}.about h2{margin:0;font-size:30px;letter-spacing:-1px}.about p{color:var(--muted);margin:0 0 18px}.contact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:40px;display:flex;justify-content:space-between;gap:28px;align-items:center}.contact h2{font-size:28px;margin:0 0 10px;letter-spacing:-1px}.contact p{color:var(--muted);margin:0}.contact .actions{margin-top:0}footer{padding:30px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px}.status{font-size:13px;color:var(--accent);min-height:22px;margin-top:10px}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:35px;padding-top:55px}.side{max-width:100%}.feature{grid-template-columns:1fr}.project-mark{min-height:180px;gap:24px}.skills-grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:20px}.contact{align-items:flex-start;flex-direction:column}.section-head{display:block}.section-head p{margin-top:10px}.project-row{grid-template-columns:1fr auto;gap:8px}.project-row p{grid-column:1 / -1;grid-row:2}}
-    @media(max-width:520px){.container{width:calc(100% - 32px)}.nav{align-items:flex-start;flex-direction:column;gap:10px;padding:15px 0}nav{gap:14px}.hero{padding:40px 0}.secondary,.skills-grid{grid-template-columns:1fr}.section{padding:42px 0}.project-copy,.project-mark,.tile{padding:24px}.contact{padding:26px}h1{letter-spacing:-1.5px}footer{flex-direction:column;gap:6px}.actions .button{padding:11px 15px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-    @media print{header,.skip,.actions,.side{display:none}body{background:white;color:black}.hero,.section{padding:20px 0}.hero,.feature,.about{display:block}.project-mark{min-height:0}.project-mark .big{font-size:26px}.project-copy p,.project-copy li,.intro,.about p{color:#333}.feature,.tile,.contact{background:white;break-inside:avoid}a{color:#164d62}.container{width:100%}}
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrapalli Atchyutarao | Azure Data Engineer | ADF, Databricks, PySpark &amp; SQL</title>
+  <meta name="description" content="Azure Data Engineer specializing in Azure Data Factory, ADLS Gen2, Databricks, PySpark, SQL, Delta Lake, ETL/ELT pipelines, data quality, and production delivery.">
+  <meta name="author" content="Andrapalli Atchyutarao">
+  <meta name="keywords" content="Azure Data Engineer, Data Engineer, Cloud Data Engineer, Azure Data Factory, Azure Databricks, PySpark, SQL, ADLS Gen2, Delta Lake, ETL Developer, Data Pipeline Engineer, Forward Deployed Engineer">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://atchyut96379.github.io/My_Portfolio/">
+  <meta property="og:title" content="Andrapalli Atchyutarao | Azure Data Engineer | ADF, Databricks, PySpark &amp; SQL">
+  <meta property="og:description" content="Azure Data Engineer specializing in Azure Data Factory, ADLS Gen2, Databricks, PySpark, SQL, Delta Lake, ETL/ELT pipelines, data quality, and production delivery.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atchyut96379.github.io/My_Portfolio/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=IBM+Plex+Mono:wght@500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Andrapalli Atchyutarao",
+      "jobTitle": "Azure Data Engineer",
+      "email": "atchyut2025@gmail.com",
+      "telephone": "+91-9959469644",
+      "url": "https://atchyut96379.github.io/My_Portfolio/",
+      "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+      "sameAs": [
+        "https://github.com/atchyut96379",
+        "https://www.linkedin.com/in/atchyutaraoa"
+      ],
+      "alumniOf": "Jawaharlal Nehru Technological University, Kakinada",
+      "knowsAbout": ["Azure Data Engineering", "Azure Data Factory", "Azure Databricks", "ADLS Gen2", "PySpark", "SQL", "Delta Lake", "ETL", "ELT"]
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><div class="container nav"><a class="brand" href="#main">Atchyutarao<span>.</span></a><nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
-  <main id="main" class="container">
-    <section class="hero" aria-labelledby="intro-title">
-      <div><p class="eyebrow">Azure · Cloud data platforms · Python &amp; SQL</p><h1 id="intro-title">Andrapalli<br><span>Atchyutarao</span></h1><p class="role">Azure Data Engineer | 8+ years of IT experience</p><p class="intro">Building analytics-ready data pipelines across Azure and Google Cloud, with Python, SQL, and reliable orchestration.</p><p class="intro">Experience spans enterprise ETL/ELT, cloud migration, data quality, production support, and Power BI reporting.</p><div class="actions"><a class="button primary" href="Atchyutarao_Resume.pdf" download>Download resume (PDF) ↓</a><a class="button" href="#experience">View experience</a><a class="button" href="https://www.linkedin.com/in/atchyutaraoa" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
-      <aside class="side" aria-label="Work focus"><h2>Enterprise data engineering</h2><div class="workflow"><div class="step"><span>01</span><div><strong>Ingest &amp; transform</strong><p>ADF, ADLS Gen2, Databricks, PySpark, and SQL</p></div></div><div class="step"><span>02</span><div><strong>Orchestrate &amp; validate</strong><p>Dagster, Airflow, data quality, and pytest</p></div></div><div class="step"><span>03</span><div><strong>Deliver &amp; support</strong><p>CI/CD, Dev/UAT/Prod releases, and incident resolution</p></div></div></div></aside>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#main">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Atchyutarao</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button">Dark</button>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" aria-labelledby="intro-title">
+      <div>
+        <p class="badge">Open to Career Opportunities</p>
+        <h1 id="intro-title">Andrapalli Atchyutarao</h1>
+        <p class="headline">Azure Data Engineer | Python | SQL | PySpark | Azure Data Factory | Databricks | Data Pipelines</p>
+        <p class="lede">Building reliable Azure data platforms, ETL/ELT pipelines, and production-ready analytics solutions.</p>
+        <div class="meta-row">
+          <span>India</span>
+          <span>8+ years of IT experience</span>
+          <span>Azure · Python · SQL · PySpark</span>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="assets/Andrapalli_Atchyutarao_Data_Engineer.pdf" download="Andrapalli_Atchyutarao_Data_Engineer.pdf">Download Resume</a>
+          <a class="button" href="#experience">View Experience</a>
+          <a class="button" href="#projects">Explore Projects</a>
+          <a class="button" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Professional snapshot">
+        <p class="eyebrow">Professional snapshot</p>
+        <h2>Azure data platforms with reliable delivery</h2>
+        <p>Azure ETL/ELT, Databricks transformations, data quality, release validation, and production support.</p>
+        <div class="stat-grid">
+          <div class="stat"><strong>8+</strong><span>Years in IT</span></div>
+          <div class="stat"><strong>ADF</strong><span>Ingestion and orchestration</span></div>
+          <div class="stat"><strong>Databricks</strong><span>PySpark and Delta Lake</span></div>
+          <div class="stat"><strong>SQL</strong><span>Azure SQL and validation</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="container" aria-label="Career availability">
+      <p class="availability">Open to Azure Data Engineer and Forward Deployed Engineer opportunities focused on cloud data platforms, pipelines, and production delivery.</p>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">Engineering reliable data for decisions</h2>
+        </div>
+        <div>
+          <p>I am an Azure Data Engineer with 8+ years of IT experience spanning enterprise ETL/ELT development, Azure data platforms, Python and SQL engineering, data quality, and Power BI reporting. My work covers analytics-ready pipelines, production incident resolution, and Dev/UAT/Prod releases.</p>
+          <p>Recent Azure work includes People Platform and ESG data engineering with ADF, ADLS Gen2, Databricks, PySpark, Delta Lake, and Azure SQL. I work with QA, DevOps, and business teams to turn requirements into reliable production data solutions.</p>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="section-head"><h2 id="experience-title">Professional experience</h2><p>Enterprise data platforms, pipelines, and reporting.</p></div>
-      <article class="tile"><div class="label">Apr 2025 – Present · Senior Associate</div><h3>Cognizant Technology Solutions India</h3><p><strong>Mortgage risk &amp; hedging analytics · Jan 2026 – Present</strong></p><p>Develop and support Python/Dagster asset-based pipelines within an orchestration platform covering 50+ analytics jobs. Work includes market-data ingestion, SQL Server integration, hybrid AWS EKS and Windows execution, fixture-based pytest tests, release validation, and production stabilization.</p><p><strong>People Platform &amp; ESG · Apr – Dec 2025</strong></p><p>Developed and supported Azure ingestion and ETL/ELT workflows using ADF, ADLS Gen2, Databricks, PySpark, Delta Lake, and Azure SQL. Collaborated on data quality, troubleshooting, and downstream reporting.</p><div class="tags"><span class="tag">Azure</span><span class="tag">Dagster</span><span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">CI/CD</span></div></article>
-      <div class="secondary"><article class="tile"><div class="label">Jan 2023 – Mar 2025</div><h3>Hexagon R&amp;D India</h3><p><strong>Senior Software Developer · Data Engineering</strong></p><p>Built and maintained Python, PySpark, and SQL workflows for mining operational data. Worked with BigQuery, Cloud Storage, Dataproc, and Airflow on cloud migration, validation, reconciliation, and production support.</p></article><article class="tile"><div class="label">Apr 2022 – Jan 2023</div><h3>Smartek21</h3><p><strong>Senior Software Engineer · Data &amp; Power BI</strong></p><p>Developed ingestion and transformation workflows for telecom reporting, BigQuery models, and Power BI dashboards with DAX. Worked on Airflow scheduling, incremental loads, dataset refresh, and row-level security.</p></article></div>
-      <article class="tile" id="retail-lakehouse" style="margin-top:22px">
-        <div class="label">Azure data engineering</div>
-        <h3>Retail Order Fulfillment Lakehouse</h3>
-        <p>Built a retail data pipeline with synthetic orders, payments, refunds, and shipment events. Azure Data Factory copied batch files to ADLS Gen2, Databricks validated and transformed the data in Bronze, Silver, and Gold Delta tables, and Synapse serverless SQL queried the Gold Parquet exports.</p>
-        <p>Created three Power BI report pages for revenue, fulfillment, and pipeline reliability. The sample reconciled ₹2,000 in gross sales and ₹250 in refunds to ₹1,750 in net sales, and tracked one on-time shipment and one open overdue shipment.</p>
-        <p>Verified that Databricks Auto Loader resumed from its checkpoint. Tested duplicate and malformed events, and confirmed reconciliation flagged a simulated stale carrier update.</p>
-        <div class="tags"><span class="tag">Azure Data Factory</span><span class="tag">ADLS Gen2</span><span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span><span class="tag">Synapse SQL</span><span class="tag">Power BI</span></div>
-        <a class="project-link" href="https://github.com/atchyut96379/retail-order-fulfillment-lakehouse" target="_blank" rel="noopener noreferrer">View source code and report screenshots ↗</a>
-      </article>
-      <div class="secondary"><article class="tile"><div class="label">Python / Reporting</div><h3>Sales Data Analysis</h3><p>A CSV analysis workflow that calculates revenue, order count, average order value, and leading regions and products.</p><p>Groups sales by region, product, and month, then exports a text report and an optional Matplotlib chart.</p><div class="tags"><span class="tag">Python</span><span class="tag">CSV</span><span class="tag">Matplotlib</span></div><a class="project-link" href="https://github.com/atchyut96379/My_Portfolio/tree/main/data-analysis-demo" target="_blank" rel="noopener noreferrer">View source and sample output ↗</a></article><article class="tile"><div class="label">Application development</div><h3>AIOps Platform</h3><p>An operations platform project bringing together a Python API, a React dashboard, and containerized deployment.</p><p>Explore the repository for its monitoring, incident management, and AI assistant features.</p><div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Docker</span></div><a class="project-link" href="https://github.com/atchyut96379/aiops-platform" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></article></div>
-      <div class="more-projects"><h3>More application projects</h3><div class="project-row"><strong>MyGate Society</strong><p>Society payments, gate security, and resident notifications.</p><a href="https://github.com/atchyut96379/MyGateSociety" target="_blank" rel="noopener noreferrer" aria-label="MyGate Society repository">Code ↗</a></div><div class="project-row"><strong>Gate Pass System</strong><p>Visitor OTP verification with admin, security, and resident roles.</p><a href="https://github.com/atchyut96379/gate-pass-system" target="_blank" rel="noopener noreferrer" aria-label="Gate Pass System repository">Code ↗</a></div><div class="project-row"><strong>Apartment Management</strong><p>A C# / .NET project for payments, complaints, and notifications.</p><a href="https://github.com/atchyut96379/ApartmentManagementSystem" target="_blank" rel="noopener noreferrer" aria-label="Apartment Management repository">Code ↗</a></div></div>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Career</p>
+            <h2 id="experience-title">Professional experience</h2>
+          </div>
+          <p>Enterprise data platforms, pipelines, reporting, and production support.</p>
+        </div>
+        <div class="timeline">
+          <article class="card job reveal">
+            <div class="job-top">
+              <h3>Cognizant Technology Solutions India Pvt. Ltd.</h3>
+              <span class="period">09 Apr 2025 – Present</span>
+            </div>
+            <p class="role-line">Senior Associate</p>
+            <div class="project-block">
+              <h4>SitusAMC – IT | VARS Hedging Advisory · 22 Jan 2026 – Present</h4>
+              <ul class="clean">
+                <li>Developed and supported Python/Dagster asset-based pipelines covering 50+ mortgage risk and hedging analytics jobs.</li>
+                <li>Supported ingestion and processing of market data from Bloomberg SFTP and Refinitiv APIs for rate processing, Compass roll-forward, cap-grid analytics, calibration, and reporting.</li>
+                <li>Worked with a hybrid Linux and Windows execution model: Dagster code servers on AWS EKS, Windows agents with Dagster Pipes, and SQL Server-backed job queues.</li>
+                <li>Investigated job failures, scheduling, and partition issues; supported environment comparisons and production stabilization across development, UAT, and production.</li>
+                <li>Developed and reviewed fixture-based pytest unit tests and participated in pull requests, release validation, and CI/CD activities.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">Dagster</span><span class="tag">SQL Server</span><span class="tag">Polars</span><span class="tag">DuckDB</span><span class="tag">Delta Lake</span><span class="tag">AWS EKS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">pytest</span>
+              </div>
+            </div>
+            <div class="project-block">
+              <h4>IKEA IT – People Platform ESG · 09 Apr 2025 – 18 Dec 2025</h4>
+              <p class="role-line">Azure Data Engineer</p>
+              <ul class="clean">
+                <li>Developed and supported data ingestion and ETL/ELT processing for People Platform and ESG datasets using Azure data engineering services.</li>
+                <li>Worked with ADF pipelines, ADLS Gen2 storage, Databricks/PySpark transformations, Delta Lake processing, and Azure SQL data validation.</li>
+                <li>Collaborated with QA, DevOps, and business teams on data quality, troubleshooting, release validation, and downstream reporting needs.</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Azure Data Factory</span><span class="tag">ADLS Gen2</span><span class="tag">Azure Databricks</span><span class="tag">Azure SQL</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card job reveal">
+            <div class="job-top">
+              <h3>Hexagon R&amp;D India Pvt. Ltd.</h3>
+              <span class="period">09 Jan 2023 – 05 Mar 2025</span>
+            </div>
+            <p class="role-line">Senior Software Developer · Data Engineer – Mining Domain</p>
+            <ul class="clean">
+              <li>Designed and maintained scalable Python, PySpark, and SQL ETL/ELT workflows for operational, equipment, and production data.</li>
+              <li>Worked with BigQuery, Cloud Storage, and Dataproc for cloud-based data processing and migration of on-premises workflows.</li>
+              <li>Scheduled and monitored pipelines using Apache Airflow; performed data validation, reconciliation, SQL optimization, and incident resolution.</li>
+              <li>Partnered with stakeholders and QA teams to translate business requirements into reliable data solutions.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">Cloud Storage</span><span class="tag">Dataproc</span><span class="tag">Apache Airflow</span>
+            </div>
+          </article>
+
+          <article class="card job reveal">
+            <div class="job-top">
+              <h3>Smartek21 Pvt. Ltd.</h3>
+              <span class="period">06 Apr 2022 – 06 Jan 2023</span>
+            </div>
+            <p class="role-line">Senior Software Engineer · Data Engineer / Power BI Developer – T-Mobile</p>
+            <ul class="clean">
+              <li>Developed SQL and Python-based ingestion and transformation workflows and curated datasets for telecom reporting.</li>
+              <li>Created Power BI reports and dashboards with DAX measures, KPIs, drill-down views, and business-facing visualizations.</li>
+              <li>Worked on BigQuery data models, data quality checks, Airflow scheduling, dataset refresh, incremental loading, and row-level security.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">BigQuery</span><span class="tag">Airflow</span>
+            </div>
+          </article>
+
+          <article class="card job reveal">
+            <div class="job-top">
+              <h3>Veritas Communications Private Limited</h3>
+              <span class="period">05 Mar 2018 – 05 Apr 2022</span>
+            </div>
+            <p class="role-line">Software Engineer · Power BI / SQL Reporting &amp; Production Support</p>
+            <ul class="clean">
+              <li>Built Power BI dashboards and SQL reporting datasets, including transformations, business requirements analysis, and report validation.</li>
+              <li>Supported SQL Server environments through query troubleshooting, monitoring, incident response, change management, and root-cause analysis.</li>
+              <li>Worked with business and support teams to resolve production issues, improve reporting reliability, and maintain service commitments.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Power BI</span><span class="tag">SQL Server</span><span class="tag">Reporting</span><span class="tag">Production Support</span>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
-    <section class="section" id="skills" aria-labelledby="skills-title"><div class="section-head"><h2 id="skills-title">Technical toolkit</h2><p>Cloud engineering, orchestration, and analytics.</p></div><div class="skills-grid"><div class="skill-group"><h3>Azure data platforms</h3><p>Azure Data Factory · ADLS Gen2</p><p>Azure Databricks · Azure SQL</p><p>PySpark · Delta Lake · ETL/ELT</p></div><div class="skill-group"><h3>Cloud &amp; orchestration</h3><p>BigQuery · Cloud Storage · Dataproc</p><p>Dagster · Airflow · Cloud Composer</p><p>Astronomer · AWS EKS</p></div><div class="skill-group"><h3>Engineering &amp; analytics</h3><p>Python · SQL/T-SQL · Polars · DuckDB</p><p>Power BI · DAX · SQL Server · SSIS/SSRS</p><p>Azure DevOps · Docker · Kubernetes</p><p>Helm · pytest · Pydantic · Git</p></div></div></section>
-    <section class="section about" id="about" aria-labelledby="about-title"><div><p class="eyebrow">A little about me</p><h2 id="about-title">Cloud data.<br>Reliable delivery.</h2></div><div><p>I'm A. Atchyutarao, a Data Engineer with 8+ years of IT experience across enterprise ETL/ELT, Azure and GCP platforms, Python and SQL engineering, orchestration, and reporting.</p><p>My experience includes analytics-ready pipelines, cloud migration, data quality, production incident resolution, and releases across development, UAT, and production. My personal projects below complement that professional work with public source code and documentation.</p><p>I hold a B.Tech from Jawaharlal Nehru Technological University, Kakinada. Professional development includes Google Cloud Professional Data Engineer (listed validity 2025–2027) and Data Science and Machine Learning training through Scaler Academy.</p></div></section>
-    <section class="section" id="contact" aria-labelledby="contact-title"><div class="contact"><div><p class="eyebrow">Let's connect</p><h2 id="contact-title">Have a role or project in mind?</h2><p><a href="mailto:atchyut2025@gmail.com">atchyut2025@gmail.com</a></p><p><a href="tel:+919959469644">+91 9959469644</a></p><div id="copy-status" class="status" role="status" aria-live="polite"></div></div><div class="actions"><a class="button primary" href="mailto:atchyut2025@gmail.com">Email me ↗</a><button class="button" id="copy-email" type="button">Copy email</button><a class="button" href="https://github.com/atchyut96379" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Capabilities</p>
+            <h2 id="skills-title">Technical skills</h2>
+          </div>
+          <p>Azure data engineering skills for pipeline design, transformation, validation, and production delivery.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="tile reveal">
+            <h3>Microsoft Azure</h3>
+            <div class="skill-list">
+              <span class="tag">Azure Data Factory</span><span class="tag">ADLS Gen2</span><span class="tag">Azure Databricks</span><span class="tag">Azure SQL</span><span class="tag">Mapping Data Flows</span><span class="tag">Delta Lake</span>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <h3>Data engineering</h3>
+            <div class="skill-list">
+              <span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">SQL / T-SQL</span><span class="tag">ETL / ELT</span><span class="tag">Data warehousing</span><span class="tag">Data modeling</span><span class="tag">Transformations</span><span class="tag">Data validation</span><span class="tag">Partitioning</span>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <h3>Orchestration and delivery</h3>
+            <div class="skill-list">
+              <span class="tag">Azure Data Factory</span><span class="tag">Mapping Data Flows</span><span class="tag">Apache Airflow</span><span class="tag">Dagster</span><span class="tag">CI/CD</span><span class="tag">Azure DevOps</span>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <h3>Analytics and databases</h3>
+            <div class="skill-list">
+              <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Azure SQL</span><span class="tag">SQL Server</span><span class="tag">SSIS</span><span class="tag">SSRS</span>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <h3>Engineering and operations</h3>
+            <div class="skill-list">
+              <span class="tag">Git</span><span class="tag">pytest</span><span class="tag">CI/CD</span><span class="tag">Jira</span><span class="tag">ServiceNow</span><span class="tag">Agile</span><span class="tag">Production support</span>
+            </div>
+          </article>
+          <article class="tile reveal">
+            <h3>Forward deployed delivery</h3>
+            <div class="skill-list">
+              <span class="tag">Requirements translation</span><span class="tag">Stakeholder collaboration</span><span class="tag">Data quality</span><span class="tag">Release validation</span><span class="tag">Incident resolution</span><span class="tag">Dev/UAT/Prod support</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Case studies</p>
+            <h2 id="projects-title">Azure Data Engineering projects</h2>
+          </div>
+          <p>Azure pipeline, lakehouse, and analytics work with documented ingestion, transformation, and reporting.</p>
+        </div>
+        <div class="case-list">
+          <article class="case reveal" id="lakehouse">
+            <div class="case-grid">
+              <div class="diagram" aria-hidden="true">
+                <svg viewBox="0 0 520 300" role="img" aria-label="Retail lakehouse architecture">
+                  <defs>
+                    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0 0 L8 4 L0 8 Z" fill="#7f93a8"/>
+                    </marker>
+                  </defs>
+                  <rect x="18" y="36" width="108" height="52" rx="12" fill="#16324f"/>
+                  <text x="72" y="67" text-anchor="middle" fill="#f7f3ea" font-size="13">ADF ingest</text>
+                  <path d="M126 62 H154" stroke="#7f93a8" stroke-width="2" marker-end="url(#arrow)"/>
+                  <rect x="158" y="36" width="108" height="52" rx="12" fill="#0d6b5c"/>
+                  <text x="212" y="67" text-anchor="middle" fill="#f7f3ea" font-size="13">ADLS Gen2</text>
+                  <path d="M266 62 H294" stroke="#7f93a8" stroke-width="2" marker-end="url(#arrow)"/>
+                  <rect x="298" y="18" width="92" height="34" rx="10" fill="#1d4e89"/>
+                  <text x="344" y="40" text-anchor="middle" fill="#fff" font-size="12">Bronze</text>
+                  <rect x="298" y="60" width="92" height="34" rx="10" fill="#0d6b5c"/>
+                  <text x="344" y="82" text-anchor="middle" fill="#fff" font-size="12">Silver</text>
+                  <rect x="298" y="102" width="92" height="34" rx="10" fill="#b4532a"/>
+                  <text x="344" y="124" text-anchor="middle" fill="#fff" font-size="12">Gold</text>
+                  <path d="M390 77 H418" stroke="#7f93a8" stroke-width="2" marker-end="url(#arrow)"/>
+                  <rect x="422" y="48" width="80" height="34" rx="10" fill="#16324f"/>
+                  <text x="462" y="70" text-anchor="middle" fill="#fff" font-size="12">Synapse</text>
+                  <rect x="422" y="92" width="80" height="34" rx="10" fill="#b0893e"/>
+                  <text x="462" y="114" text-anchor="middle" fill="#142033" font-size="12">Power BI</text>
+                  <rect x="118" y="188" width="284" height="64" rx="14" fill="#1d4e89"/>
+                  <text x="260" y="216" text-anchor="middle" fill="#fff" font-size="13">Databricks Auto Loader</text>
+                  <text x="260" y="236" text-anchor="middle" fill="#d7e6f5" font-size="12">checkpoint restart and event checks</text>
+                </svg>
+              </div>
+              <div class="case-copy">
+                <p class="eyebrow">Azure lakehouse</p>
+                <h3>Retail Order Fulfillment Lakehouse</h3>
+                <p>Azure Data Factory copies synthetic orders, payments, refunds, and shipment feeds into dated ADLS Gen2 paths. Databricks builds Bronze, Silver, and Gold Delta tables. Synapse serverless SQL queries Gold Parquet exports, and Power BI presents revenue, fulfillment, and pipeline reliability.</p>
+                <ul class="clean">
+                  <li>Verified sample reconciliation: ₹2,000 gross sales, ₹250 refunds, ₹1,750 net sales.</li>
+                  <li>Tracked one on-time shipment and one open overdue shipment.</li>
+                  <li>Confirmed Auto Loader checkpoint restart, duplicate and malformed event handling, and stale carrier reconciliation.</li>
+                </ul>
+                <div class="tags">
+                  <span class="tag">ADF</span><span class="tag">ADLS Gen2</span><span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span><span class="tag">Synapse</span><span class="tag">Power BI</span>
+                </div>
+                <p><a href="https://github.com/atchyut96379/retail-order-fulfillment-lakehouse" target="_blank" rel="noopener noreferrer">View source and report screenshots</a></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <div class="case-grid">
+              <div class="diagram" aria-hidden="true">
+                <svg viewBox="0 0 520 220" role="img" aria-label="ADF food delivery ingestion">
+                  <rect x="24" y="80" width="130" height="54" rx="10" fill="#16324f"/>
+                  <text x="89" y="112" text-anchor="middle" fill="#fff" font-size="12">orders.csv</text>
+                  <rect x="196" y="40" width="140" height="54" rx="10" fill="#0d6b5c"/>
+                  <text x="266" y="72" text-anchor="middle" fill="#fff" font-size="12">GetMetadata</text>
+                  <rect x="196" y="120" width="140" height="54" rx="10" fill="#b4532a"/>
+                  <text x="266" y="152" text-anchor="middle" fill="#fff" font-size="12">Fail if missing</text>
+                  <rect x="376" y="80" width="120" height="54" rx="10" fill="#1d4e89"/>
+                  <text x="436" y="112" text-anchor="middle" fill="#fff" font-size="12">Parquet sink</text>
+                  <path d="M154 107 H196 M336 67 H376 M336 147 H266" stroke="#8aa0b8" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="case-copy">
+                <p class="eyebrow">Azure Data Factory</p>
+                <h3>Food delivery daily orders pipeline</h3>
+                <p>The public ADF repository contains pipeline <code>pl_ingest_orders_daily</code>. It checks whether the dated orders CSV exists, fails with <code>ORDERS_FILE_NOT_FOUND</code> when the file is missing, and copies the delimited source to a Parquet sink when the file is present.</p>
+                <div class="tags">
+                  <span class="tag">Azure Data Factory</span><span class="tag">ADLS</span><span class="tag">CSV</span><span class="tag">Parquet</span>
+                </div>
+                <p><a href="https://github.com/atchyut96379/adf-food-delivery-pipeline" target="_blank" rel="noopener noreferrer">View ADF pipeline source</a></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <div class="case-grid">
+              <div class="diagram" aria-hidden="true">
+                <svg viewBox="0 0 520 220" role="img" aria-label="Banking analytics platform">
+                  <rect x="24" y="80" width="120" height="54" rx="10" fill="#16324f"/>
+                  <text x="84" y="112" text-anchor="middle" fill="#fff" font-size="12">ADF</text>
+                  <rect x="176" y="80" width="120" height="54" rx="10" fill="#0d6b5c"/>
+                  <text x="236" y="112" text-anchor="middle" fill="#fff" font-size="12">ADLS Gen2</text>
+                  <rect x="328" y="40" width="160" height="54" rx="10" fill="#1d4e89"/>
+                  <text x="408" y="72" text-anchor="middle" fill="#fff" font-size="12">Microsoft Fabric</text>
+                  <rect x="328" y="120" width="160" height="54" rx="10" fill="#b0893e"/>
+                  <text x="408" y="152" text-anchor="middle" fill="#142033" font-size="12">Power BI</text>
+                  <path d="M144 107 H176 M296 107 H328" stroke="#8aa0b8" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="case-copy">
+                <p class="eyebrow">Azure analytics platform</p>
+                <h3>Banking data engineering with Fabric</h3>
+                <p>This repository is described as an end-to-end banking data engineering and analytics platform using Azure Data Factory, ADLS Gen2, Microsoft Fabric, and Power BI. The public repository currently contains the project overview; implementation detail is limited to that published description.</p>
+                <div class="tags">
+                  <span class="tag">Azure Data Factory</span><span class="tag">ADLS Gen2</span><span class="tag">Microsoft Fabric</span><span class="tag">Power BI</span>
+                </div>
+                <p><a href="https://github.com/atchyut96379/banking-data-engineering-fabric" target="_blank" rel="noopener noreferrer">View repository</a></p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="tile reveal" style="margin-top:22px">
+          <p class="eyebrow">Power BI</p>
+          <h3>Retail Sales Analytics</h3>
+          <p>A six-page Power BI retail analytics solution covering executive KPIs, sales, stores, customers, products, and payments, with slicers, cross-filtering, and Top-N analysis.</p>
+          <p><a href="retail-sales-analytics-powerbi/README.md">Read project documentation</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="certifications" aria-labelledby="cert-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Credentials</p>
+            <h2 id="cert-title">Certifications and education</h2>
+          </div>
+          <p>Listed from the current resume, including published validity windows where provided.</p>
+        </div>
+        <div class="cert-grid">
+          <article class="tile reveal">
+            <h3>Google Cloud Professional Data Engineer</h3>
+            <p>Listed validity: 2025–2027</p>
+          </article>
+          <article class="tile reveal">
+            <h3>Microsoft Power BI Data Analyst Associate (PL-300)</h3>
+            <p>Listed validity: 2024–2025</p>
+          </article>
+          <article class="tile reveal">
+            <h3>Certified SAFe Agile Practitioner</h3>
+            <p>Listed validity: 2023–2024</p>
+          </article>
+          <article class="tile reveal">
+            <h3>DSML Certification</h3>
+            <p>Data Science and Machine Learning, Scaler Academy</p>
+          </article>
+        </div>
+        <div class="ai-grid" style="margin-top:18px">
+          <article class="tile reveal">
+            <h3>Education</h3>
+            <p>Bachelor of Technology (B.Tech) — Jawaharlal Nehru Technological University, Kakinada</p>
+          </article>
+          <article class="tile reveal">
+            <h3>Awards and recognition</h3>
+            <p>Smart Spot Award — Excellence in Innovation (July 2022). SmartTeam Award. Business appreciation awards.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resume" aria-labelledby="resume-title">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <p class="eyebrow">Resume</p>
+            <h2 id="resume-title">ATS-friendly resume download</h2>
+            <p>ATS-friendly Azure Data Engineer resume for recruiters and hiring managers.</p>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="assets/Andrapalli_Atchyutarao_Data_Engineer.pdf" download="Andrapalli_Atchyutarao_Data_Engineer.pdf">Download Resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Let’s discuss an Azure Data Engineer or FDE role</h2>
+            <p>Open to Azure Data Engineer and Forward Deployed Engineer opportunities focused on cloud data platforms, pipelines, and production delivery.</p>
+            <div class="contact-list">
+              <a href="mailto:atchyut2025@gmail.com">atchyut2025@gmail.com</a>
+              <a href="tel:+919959469644">+91 9959469644</a>
+              <a href="https://www.linkedin.com/in/atchyutaraoa" target="_blank" rel="noopener noreferrer">linkedin.com/in/atchyutaraoa</a>
+              <a href="https://github.com/atchyut96379" target="_blank" rel="noopener noreferrer">github.com/atchyut96379</a>
+            </div>
+            <div id="copy-status" class="status" role="status" aria-live="polite"></div>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="mailto:atchyut2025@gmail.com">Email me</a>
+            <button class="button" id="copy-email" type="button">Copy email</button>
+            <a class="button" href="https://www.linkedin.com/in/atchyutaraoa" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="container"><span>© 2026 Andrapalli Atchyutarao</span><span><a href="https://www.linkedin.com/in/atchyutaraoa" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/atchyut96379/My_Portfolio" target="_blank" rel="noopener noreferrer">Portfolio source</a></span></footer>
-  <script>
-    document.getElementById('copy-email').addEventListener('click', async () => {
-      const status = document.getElementById('copy-status');
-      try { await navigator.clipboard.writeText('atchyut2025@gmail.com'); status.textContent = 'Email copied to clipboard.'; }
-      catch { status.textContent = 'Please copy: atchyut2025@gmail.com'; }
-    });
-  </script>
+
+  <footer class="container site-footer">
+    <span>© <span id="year">2026</span> Andrapalli Atchyutarao · India</span>
+    <span>
+      <a href="https://www.linkedin.com/in/atchyutaraoa" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      ·
+      <a href="https://github.com/atchyut96379/My_Portfolio" target="_blank" rel="noopener noreferrer">Portfolio source</a>
+    </span>
+  </footer>
+  <script src="js/main.js"></script>
 </body>
 </html>
