@@ -1,82 +1,69 @@
 const root = document.documentElement;
-const themeToggle = document.getElementById("theme-toggle");
-const menuBtn = document.getElementById("menu-btn");
-const navLinks = document.getElementById("nav-links");
-const copyBtn = document.getElementById("copy-email");
-const copyStatus = document.getElementById("copy-status");
-const yearEl = document.getElementById("year");
+const theme = document.querySelector('#theme-toggle');
+const menu = document.querySelector('#menu-btn');
+const nav = document.querySelector('#nav-links');
 
-function preferredTheme() {
-  const stored = localStorage.getItem("portfolio-theme");
-  if (stored === "light" || stored === "dark") return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+function updateTheme() {
+  const dark = root.dataset.theme === 'dark';
+  theme.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  document.querySelector('meta[name=theme-color]').content = dark ? '#070e1d' : '#f7faff';
 }
+updateTheme();
+theme.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch {}
+  updateTheme();
+};
 
-function applyTheme(theme) {
-  root.setAttribute("data-theme", theme);
-  if (themeToggle) {
-    themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
-    themeToggle.textContent = theme === "dark" ? "Light" : "Dark";
+function showMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  nav.classList.toggle('open', open);
+  if (open) nav.querySelector('a').focus();
+}
+menu.onclick = () => showMenu(!nav.classList.contains('open'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) showMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    showMenu(false);
+    menu.focus();
   }
-}
-
-applyTheme(preferredTheme());
-
-themeToggle?.addEventListener("click", () => {
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  localStorage.setItem("portfolio-theme", next);
-  applyTheme(next);
 });
 
-menuBtn?.addEventListener("click", () => {
-  const open = navLinks.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", String(open));
-});
-
-navLinks?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuBtn?.setAttribute("aria-expanded", "false");
+const links = [...nav.querySelectorAll('a')];
+const sections = [...document.querySelectorAll('main > section')];
+function highlight() {
+  const active = sections.filter(section => section.getBoundingClientRect().top <= 160).pop();
+  links.forEach(link => {
+    if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
   });
-});
+}
+window.addEventListener('scroll', highlight, { passive:true });
+highlight();
 
-copyBtn?.addEventListener("click", async () => {
+const stages = document.querySelectorAll('.flow button');
+for (const stage of stages) {
+  stage.onclick = () => {
+    stages.forEach(button => button.setAttribute('aria-pressed', String(stage === button)));
+    document.querySelector('#stage').textContent = stage.dataset.note;
+  };
+}
+const file = document.querySelector('#file');
+file.onchange = () => {
+  document.querySelector('#result').textContent = file.selectedIndex ?
+    'Fail → ORDERS_FILE_NOT_FOUND' : 'CopyOrdersToParquet → Parquet';
+};
+document.querySelector('#copy-email').onclick = async () => {
+  const status = document.querySelector('#copy-status');
+  const email = document.querySelector('[href^="mailto:"]').href.slice(7);
   try {
-    await navigator.clipboard.writeText("atchyut2025@gmail.com");
-    copyStatus.textContent = "Email copied to clipboard.";
+    await navigator.clipboard.writeText(email);
+    status.textContent = 'Email copied';
   } catch {
-    copyStatus.textContent = "Please copy: atchyut2025@gmail.com";
+    status.textContent = 'Select and copy ' + email;
   }
-});
-
-if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) entry.target.classList.add("visible");
-    });
-  },
-  { threshold: 0.12 }
-);
-
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-const sections = [...document.querySelectorAll("main section[id]")];
-const navAnchors = [...document.querySelectorAll(".nav-links a")];
-
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      navAnchors.forEach((anchor) => {
-        const current = anchor.getAttribute("href") === `#${entry.target.id}`;
-        if (current) anchor.setAttribute("aria-current", "true");
-        else anchor.removeAttribute("aria-current");
-      });
-    });
-  },
-  { rootMargin: "-40% 0px -50% 0px", threshold: 0.01 }
-);
-
-sections.forEach((section) => sectionObserver.observe(section));
+};
+document.querySelector('#year').textContent = new Date().getFullYear();

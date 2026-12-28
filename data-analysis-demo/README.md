@@ -1,27 +1,33 @@
-# Data Analysis Demo
+# Sales Data Analysis
 
-Sample **sales data analysis** project for freelance portfolio.
+Python workflow that reads a supplied sales CSV and calculates order count, revenue, average order value, and leading regions and products.
 
 ## Skills shown
 
-- CSV data loading and cleaning
-- Aggregations (by region, product, month)
+- CSV data loading
+- Aggregations by region, product and month
 - Summary report generation
-- Chart export (matplotlib)
+- Chart export with matplotlib
 
 ## Run
 
+From the repository root:
+
 ```powershell
-cd portfolio/data-analysis-demo
+cd data-analysis-demo
 python -m pip install -r requirements.txt
 python analyze.py
 ```
 
 ## Output
 
-- `output/report.txt` — text summary for clients
-- `output/summary_chart.png` — bar chart by region
+- `output/report.txt` — text summary of the calculated results
+- `output/summary_chart.png` — bar chart of revenue by region
 
-## Use in proposals
+## Verified sample results
 
-> "I analyzed sales CSV data, calculated KPIs (total revenue, AOV, top region/product), and delivered a report + chart."
+- Total orders: 15
+- Total revenue: $15,850.00
+- Average order value: $1,056.67
+- Top region: North ($4,290.00)
+- Top product: Widget A ($7,150.00)

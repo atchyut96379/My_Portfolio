@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+dist/
+package_v22/
+package_v22_final/
+review/screenshots/
