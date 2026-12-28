@@ -112,7 +112,7 @@
         <figure class="hero-visual">
           <svg class="pipeline-svg" viewBox="0 0 520 420" role="img" aria-labelledby="hero-svg-title hero-svg-desc">
             <title id="hero-svg-title">Data engineering capability illustration</title>
-            <desc id="hero-svg-desc">A general data pipeline illustration showing data sources, ingestion, cloud storage, transformation, orchestration, and analytics. The nodes represent engineering capabilities and are not one production architecture.</desc>
+            <desc id="hero-svg-desc">Data sources, ingestion, cloud storage, transformation, orchestration, quality checks, and analytics and reporting.</desc>
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"></path>
@@ -162,7 +162,7 @@
               <text class="node-sub" x="260" y="340" text-anchor="middle">Power BI, SQL models and operational reporting</text>
             </g>
           </svg>
-          <figcaption>General data engineering capabilities. This illustration is not a single production architecture.</figcaption>
+          <figcaption>Ingestion, storage, transformation, orchestration, quality checks, and reporting.</figcaption>
         </figure>
       </div>
     </section>
@@ -501,15 +501,13 @@
                 <g class="arch-node"><rect x="40" y="522" width="240" height="60" rx="10"/><text x="160" y="548" text-anchor="middle">Synapse Serverless SQL</text><text class="arch-sub" x="160" y="566" text-anchor="middle">Gold Parquet exports</text></g>
                 <g class="arch-node"><rect x="40" y="606" width="240" height="60" rx="10"/><text x="160" y="632" text-anchor="middle">Power BI dashboards</text><text class="arch-sub" x="160" y="650" text-anchor="middle">Finance and operations</text></g>
               </svg>
-              <p class="diagram-text">Synthetic retail files are ingested by Azure Data Factory into ADLS Gen2. Databricks processes Bronze, then Silver, then Gold Delta tables. Synapse Serverless SQL reads the Gold exports, and Power BI presents finance, fulfillment and pipeline-reliability views. Bronze does not connect directly to reporting.</p>
+              <p class="diagram-text">Synthetic retail files are ingested by Azure Data Factory into ADLS Gen2. Databricks processes Bronze, then Silver, then Gold Delta tables. Synapse Serverless SQL reads the Gold exports, and Power BI presents finance, fulfillment and pipeline-reliability views.</p>
             </div>
 
-            <h4>Verified sample results</h4>
-            <p>These figures come from synthetic demonstration data in the project repository. They are not enterprise production metrics.</p>
+            <h4>Sample results</h4>
+            <p>Totals from the synthetic retail dataset used in this lakehouse project.</p>
             <div class="viz-card" aria-labelledby="viz-title">
-              <p class="eyebrow">Portfolio visualization</p>
-              <h5 id="viz-title">Synthetic retail sample results</h5>
-              <p>This HTML view is a portfolio visualization of verified project totals. It is separate from the original Power BI reports.</p>
+              <h5 id="viz-title">Finance and fulfillment</h5>
               <div class="kpi-grid">
                 <div><strong>INR 2,000</strong><span>Gross sales</span></div>
                 <div><strong>INR 250</strong><span>Refunds</span></div>
@@ -519,7 +517,7 @@
                 <div><strong>1</strong><span>Open overdue</span></div>
               </div>
             </div>
-            <p>The fulfillment screenshot reports a 100% on-time delivery rate. The project design defines that rate using delivered shipments that have both promised and actual timestamps. Open overdue shipments are counted separately, so the displayed rate is <strong>On-Time Delivery Rate – Delivered Orders Only</strong>.</p>
+            <p>The project design defines on-time delivery using delivered shipments that have both promised and actual timestamps. Open overdue shipments are counted separately, so the reported rate is <strong>On-Time Delivery Rate – Delivered Orders Only</strong>.</p>
 
             <h4>Engineering capabilities</h4>
             <ul class="clean">
@@ -531,29 +529,6 @@
               <li>Pipeline reliability monitoring from archived Azure Data Factory logs.</li>
             </ul>
             <p>A documented recovery scenario used Auto Loader with an AvailableNow trigger. After the first shipment-event file was processed, a second file was staged and the same checkpoint was reused. The stream resumed from the checkpoint and processed four unique fixture events across the two input files.</p>
-
-            <h4>Original Power BI reports</h4>
-            <p>The screenshots below are genuine Power BI Desktop captures from the lakehouse project. They contain unused canvas space. The original full images remain available.</p>
-            <div class="gallery" id="report-gallery">
-              <figure>
-                <button class="gallery-open" type="button" aria-label="Enlarge executive revenue report" data-full="assets/images/projects/executive-revenue.png" data-caption="Executive revenue report for the synthetic retail batches: gross sales, refunds, net sales and daily net sales.">
-                  <img src="assets/images/projects/executive-revenue.png" alt="Power BI executive revenue report showing gross sales, refunds and net sales" width="1153" height="646" loading="lazy">
-                </button>
-                <figcaption>Executive revenue report. Gross sales, refunds and net sales for the synthetic retail batches. <a href="assets/images/projects/executive-revenue.png">Open full image</a></figcaption>
-              </figure>
-              <figure>
-                <button class="gallery-open" type="button" aria-label="Enlarge fulfillment operations report" data-full="assets/images/projects/fulfillment-operations.png" data-caption="Fulfillment operations report: two shipments, one open overdue shipment, and on-time delivery for delivered orders.">
-                  <img src="assets/images/projects/fulfillment-operations.png" alt="Power BI fulfillment operations report showing shipment status and on-time delivery" width="868" height="580" loading="lazy">
-                </button>
-                <figcaption>Fulfillment operations report. Two shipments, one open overdue, and on-time delivery for delivered orders. <a href="assets/images/projects/fulfillment-operations.png">Open full image</a></figcaption>
-              </figure>
-              <figure>
-                <button class="gallery-open" type="button" aria-label="Enlarge data reliability report" data-full="assets/images/projects/data-reliability.png" data-caption="Data reliability report: two pipeline runs, eight successful copy activities and eight files written.">
-                  <img src="assets/images/projects/data-reliability.png" alt="Power BI data reliability report showing pipeline runs and successful copy activities" width="964" height="571" loading="lazy">
-                </button>
-                <figcaption>Data reliability report. Two pipeline runs, eight successful copies and eight files written. <a href="assets/images/projects/data-reliability.png">Open full image</a></figcaption>
-              </figure>
-            </div>
           </div>
         </article>
 
@@ -574,7 +549,7 @@
                 <g class="arch-node arch-ok"><rect x="20" y="168" width="200" height="56" rx="10"/><text x="120" y="192" text-anchor="middle">CopyOrdersToParquet</text><text class="arch-sub" x="120" y="210" text-anchor="middle">CSV to Parquet</text></g>
                 <g class="arch-node arch-fail"><rect x="300" y="168" width="200" height="56" rx="10"/><text x="400" y="192" text-anchor="middle">ORDERS_FILE_NOT_FOUND</text><text class="arch-sub" x="400" y="210" text-anchor="middle">Fail when missing</text></g>
               </svg>
-              <p class="diagram-text">The published pipeline <span class="mono">pl_ingest_orders_daily</span> uses the <span class="mono">batch_date</span> parameter to locate the dated orders file. <span class="mono">CheckOrdersFile</span> reads file existence. When the file is present, <span class="mono">CopyOrdersToParquet</span> converts CSV to Parquet. When it is missing, the Fail activity <span class="mono">ORDERS_FILE_NOT_FOUND</span> stops the run.</p>
+              <p class="diagram-text">The pipeline <span class="mono">pl_ingest_orders_daily</span> uses the <span class="mono">batch_date</span> parameter to locate the dated orders file. <span class="mono">CheckOrdersFile</span> reads file existence. When the file is present, <span class="mono">CopyOrdersToParquet</span> converts CSV to Parquet. When it is missing, the Fail activity <span class="mono">ORDERS_FILE_NOT_FOUND</span> stops the run.</p>
             </div>
             <div class="actions">
               <a class="button" href="https://github.com/atchyut96379/adf-food-delivery-pipeline" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
@@ -592,7 +567,7 @@ Top region: North ($4,290.00)
 Top product: Widget A ($7,150.00)</pre>
             <figure class="chart-figure">
               <img src="data-analysis-demo/output/summary_chart.png" alt="Bar chart of sales revenue by region, with North as the highest region" width="960" height="480" loading="lazy">
-              <figcaption>Revenue by region generated from the supplied sales CSV.</figcaption>
+              <figcaption>Revenue by region</figcaption>
             </figure>
             <div class="actions">
               <a class="button" href="data-analysis-demo/analyze.py">View Source Code</a>
@@ -690,16 +665,6 @@ Top product: Widget A ($7,150.00)</pre>
     <span><a href="https://github.com/atchyut96379/My_Portfolio" target="_blank" rel="noopener noreferrer">Portfolio source</a></span>
   </footer>
 
-  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
-    <div class="lightbox-toolbar">
-      <button class="button" id="lightbox-prev" type="button">Previous</button>
-      <button class="lightbox-close button" id="lightbox-close" type="button">Close</button>
-      <button class="button" id="lightbox-next" type="button">Next</button>
-    </div>
-    <img id="lightbox-image" alt="">
-    <p id="lightbox-caption"></p>
-    <p><a id="lightbox-full" href="#">Open full-resolution image</a></p>
-  </dialog>
   <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -18,7 +18,6 @@ ALLOW_DIRS = [
     "css",
     "js",
     "assets/resume",
-    "assets/images/projects",
     "assets/fonts",
     "data-analysis-demo",
 ]

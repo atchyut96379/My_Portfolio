@@ -109,18 +109,10 @@ def main():
             failures.append("Sales analysis chart is missing or invalid")
 
         page.locator("#lakehouse-details").scroll_into_view_if_needed()
-        page.locator(".gallery-open").first.click()
-        if not page.locator("#lightbox").evaluate("el => el.open"):
-            failures.append("Gallery lightbox did not open")
-        first_src = page.locator("#lightbox-image").get_attribute("src")
-        page.locator("#lightbox-next").click()
-        second_src = page.locator("#lightbox-image").get_attribute("src")
-        if first_src == second_src:
-            failures.append("Gallery next control did not change the image")
-        page.keyboard.press("ArrowLeft")
-        page.keyboard.press("Escape")
-        if page.locator("#lightbox").evaluate("el => el.open"):
-            failures.append("Gallery lightbox did not close with Escape")
+        if page.locator(".gallery-open").count() != 0:
+            failures.append("Original Power BI screenshots are still displayed")
+        if "INR 2,000" not in page.content():
+            failures.append("Verified lakehouse sample results are missing")
 
         if page.locator(".arch-desktop").count() == 0 or page.locator("text=Databricks Bronze").count() == 0:
             failures.append("Sequential lakehouse architecture diagram is missing")
@@ -168,15 +160,8 @@ def main():
             capture(page, name)
         page.locator(".diagram").first.scroll_into_view_if_needed()
         capture(page, "08_Architecture_Diagram.png")
-        page.locator(".gallery figure").nth(0).scroll_into_view_if_needed()
-        capture(page, "09_Revenue_Report.png")
-        page.locator(".gallery figure").nth(1).scroll_into_view_if_needed()
-        capture(page, "10_Fulfillment_Report.png")
-        page.locator(".gallery figure").nth(2).scroll_into_view_if_needed()
-        capture(page, "11_Reliability_Report.png")
-        page.locator(".gallery-open").first.click()
-        capture(page, "12_Image_Gallery.png")
-        page.keyboard.press("Escape")
+        page.locator("#viz-title").scroll_into_view_if_needed()
+        capture(page, "09_Verified_Results.png")
         page.locator("#food-delivery").scroll_into_view_if_needed()
         capture(page, "13_Food_Delivery_Pipeline.png")
         page.locator("#sales-analysis").scroll_into_view_if_needed()

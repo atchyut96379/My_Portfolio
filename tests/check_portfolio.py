@@ -31,7 +31,8 @@ required = [
     "View Sample Output",
     "ORDERS_FILE_NOT_FOUND",
     "On-Time Delivery Rate – Delivered Orders Only",
-    "Portfolio visualization",
+    "Sample results",
+    "Finance and fulfillment",
     "Databricks Bronze",
     "Current role",
 ]
@@ -66,6 +67,15 @@ forbidden = [
     "Architecture proposal",
     "does not include an implementation",
     "Microsoft Fabric",
+    "executive-revenue.png",
+    "fulfillment-operations.png",
+    "data-reliability.png",
+    "Original Power BI reports",
+    "HTML view",
+    "Portfolio visualization",
+    "This illustration is not",
+    "screenshot",
+    "generated from",
 ]
 
 errors = []
@@ -88,9 +98,6 @@ if "/My_Portfolio/css/styles.css" not in not_found and "<style>" not in not_foun
 
 for path in [
     SITE_ROOT / "assets" / "resume" / "Andrapalli_Atchyutarao_Data_Engineer.pdf",
-    SITE_ROOT / "assets" / "images" / "projects" / "executive-revenue.png",
-    SITE_ROOT / "assets" / "images" / "projects" / "fulfillment-operations.png",
-    SITE_ROOT / "assets" / "images" / "projects" / "data-reliability.png",
     SITE_ROOT / "assets" / "og-image.png",
     SITE_ROOT / "assets" / "fonts" / "Manrope.woff2",
     SITE_ROOT / "assets" / "fonts" / "JetBrainsMono-Medium.woff2",
@@ -113,7 +120,6 @@ if b"%PDF" not in pdf:
 
 for image_path in [
     SITE_ROOT / "assets" / "og-image.png",
-    SITE_ROOT / "assets" / "images" / "projects" / "executive-revenue.png",
     SITE_ROOT / "data-analysis-demo" / "output" / "summary_chart.png",
 ]:
     data = image_path.read_bytes()
