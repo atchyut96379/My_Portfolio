@@ -58,7 +58,7 @@ file.onchange = () => {
 };
 document.querySelector('#copy-email').onclick = async () => {
   const status = document.querySelector('#copy-status');
-  const email = document.querySelector('[href^="mailto:"]').href.slice(7);
+  const email = document.querySelector('#contact [href^="mailto:"]').href.slice(7);
   try {
     await navigator.clipboard.writeText(email);
     status.textContent = 'Email copied';
