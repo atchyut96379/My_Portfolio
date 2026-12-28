@@ -65,24 +65,17 @@ def main():
         if page.locator("h1").count() != 1:
             failures.append("Homepage should contain one h1")
 
-        page.locator(".more summary").click()
-        page.locator(".more-menu a[href='#education']").click()
-        page.wait_for_timeout(300)
-        edu_top = page.locator("#education-title").bounding_box()
-        if not edu_top or edu_top["y"] < 70:
-            failures.append("Education heading is hidden under the sticky header")
-
-        page.locator("#nav-links a[href='#certifications']").click()
-        page.wait_for_timeout(300)
-        cert_top = page.locator("#cert-title").bounding_box()
-        if not cert_top or cert_top["y"] < 70:
-            failures.append("Certifications heading is hidden under the sticky header")
+        for selector in ("#education", "#certifications h2"):
+            item = page.locator(selector)
+            item.scroll_into_view_if_needed()
+            if item.bounding_box()["y"] < 70:
+                failures.append(f"{selector} is hidden under the sticky header")
 
         page.locator("#contact").scroll_into_view_if_needed()
         page.get_by_role("button", name="Copy Email").click()
         page.wait_for_timeout(200)
         status = page.locator("#copy-status").inner_text()
-        if "Email copied" not in status and "Please copy:" not in status:
+        if "Email copied" not in status and "Select and copy" not in status:
             failures.append("Copy email status missing")
 
         theme_before = page.locator("html").get_attribute("data-theme")
@@ -108,13 +101,13 @@ def main():
         if chart.status != 200 or chart.body()[:8] != b"\x89PNG\r\n\x1a\n":
             failures.append("Sales analysis chart is missing or invalid")
 
-        page.locator("#lakehouse-details").scroll_into_view_if_needed()
+        page.locator("#lakehouse").scroll_into_view_if_needed()
         if page.locator(".gallery-open").count() != 0:
             failures.append("Original Power BI screenshots are still displayed")
-        if "INR 2,000" not in page.content():
+        if "₹2,000" not in page.content():
             failures.append("Verified lakehouse sample results are missing")
 
-        if page.locator(".arch-desktop").count() == 0 or page.locator("text=Databricks Bronze").count() == 0:
+        if page.locator(".flow button").count() != 7 or "Bronze" not in page.inner_text(".flow"):
             failures.append("Sequential lakehouse architecture diagram is missing")
 
         for width, height, label in [
@@ -150,7 +143,7 @@ def main():
             ("experience", "04_Experience.png"),
             ("skills", "05_Technical_Skills.png"),
             ("projects", "06_Featured_Projects.png"),
-            ("lakehouse-details", "07_Lakehouse_Case_Study.png"),
+            ("lakehouse", "07_Lakehouse_Case_Study.png"),
             ("certifications", "15_Certifications.png"),
             ("education", "16_Education.png"),
             ("contact", "17_Contact.png"),
@@ -158,9 +151,10 @@ def main():
             page.locator(f"#{section_id}").scroll_into_view_if_needed()
             page.wait_for_timeout(150)
             capture(page, name)
-        page.locator(".diagram").first.scroll_into_view_if_needed()
+        page.locator(".flow").first.scroll_into_view_if_needed()
         capture(page, "08_Architecture_Diagram.png")
-        page.locator("#viz-title").scroll_into_view_if_needed()
+        page.locator("#lakehouse summary").click()
+        page.locator("#lakehouse details").scroll_into_view_if_needed()
         capture(page, "09_Verified_Results.png")
         page.locator("#food-delivery").scroll_into_view_if_needed()
         capture(page, "13_Food_Delivery_Pipeline.png")
@@ -193,7 +187,7 @@ def main():
         page.locator("#nav-links a[href='#experience']").click()
         if page.locator("#menu-btn").get_attribute("aria-expanded") != "false":
             failures.append("Mobile menu did not close after navigation")
-        page.locator(".arch-mobile").scroll_into_view_if_needed()
+        page.locator(".flow").scroll_into_view_if_needed()
         capture(page, "mobile-architecture.png")
         set_theme(page, "dark")
         capture(page, "mobile-dark-full.png", full_page=True)

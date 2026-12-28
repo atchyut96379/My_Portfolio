@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 620 550" fill="none">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#086fff" stop-opacity=".43"/><stop offset="1" stop-color="#0055ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x2=".9" y2="1"><stop stop-color="#052c62"/><stop offset=".55" stop-color="#104d9a"/><stop offset="1" stop-color="#12cbff"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#30e8ff"/><stop offset=".04" stop-color="#126bff"/><stop offset=".49" stop-color="#002685"/><stop offset=".51" stop-color="#43daff"/><stop offset=".57" stop-color="#128cff"/><stop offset="1" stop-color="#0142bd"/></linearGradient>
+ <radialGradient id="fade"><stop offset=".6" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+ <mask id="soft"><ellipse rx="340" ry="270" fill="url(#fade)"/></mask>
+ <pattern id="grid" width="60" height="32" patternUnits="userSpaceOnUse"><path d="M0 0 60 32M60 0 0 32" stroke="#439afa" opacity=".16"/><circle r="1.6" cx="30" cy="16" fill="#4facff" opacity=".6"/></pattern>
+ <filter id="blur" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="7"/></filter>
+ <path id="top" d="M-150 -6 -13 -79Q0 -86 13 -79L150 -6Q161 0 150 6L13 79Q0 86 -13 79L-150 6Q-161 0 -150 -6Z"/>
+ <g id="plate">
+  <use xlink:href="#top" y="16" stroke="#158aff" stroke-width="10" filter="url(#blur)"/>
+  <path d="M-155 0V16Q-155 19 -150 22L-13 95Q0 102 13 95L150 22Q155 19 155 16V0Z" fill="url(#edge)" stroke="#57caff"/>
+  <use xlink:href="#top" fill="url(#glass)" stroke="#77faff" stroke-width="2"/>
+  <use xlink:href="#top" fill="url(#grid)"/>
+  <use xlink:href="#top" transform="scale(.88)" stroke="#8cefff" opacity=".62"/>
+  <g fill="#adffff"><circle cx="-132" r="3"/><circle cx="132" r="3"/><circle cy="-70" r="3"/><circle cy="70" r="3"/></g>
+ </g>
+ <path id="lines" d="M-315 32l100 53h38l95 51M-315 64l102 54h39l91 49M-299 115l90 48h32l84 45M-315 -96l170 91M-287 -112l170 91M-315 -128l70 37h52l95 51M-232 -177l90 48v32l64 34M-143 -211v67l92 49M-98 -245v77l55 29v59"/>
+ <g id="tracks" stroke="#2479e2"><use xlink:href="#lines" opacity=".7"/><use xlink:href="#lines" class="data" stroke="#58efff" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="4 98"/></g>
+ <style>@media(prefers-reduced-motion:no-preference){.data{animation:stream 4s linear infinite}@keyframes stream{to{stroke-dashoffset:-204}}}</style>
+</defs>
+<ellipse cx="310" cy="286" rx="310" ry="264" fill="url(#halo)"/>
+<g transform="translate(310 268)">
+ <g mask="url(#soft)"><rect x="-310" y="-234" width="620" height="490" fill="url(#grid)"/>
+ <use xlink:href="#tracks"/><use xlink:href="#tracks" transform="scale(-1 1)"/>
+ </g><use xlink:href="#plate" y="103"/>
+ <use xlink:href="#plate" y="0"/>
+ <use xlink:href="#plate" y="-103"/>
+ <g transform="translate(0 -102)" stroke="#cefcff" stroke-width="3">
+ <g fill="#116dde"><path d="M-38 -19v36a38 15 0 0 0 76 0v-36"/><ellipse cy="-19" rx="38" ry="15" fill="#39bcff"/></g>
+ <path d="M-38 -7a38 15 0 0 0 76 0M-38 5a38 15 0 0 0 76 0"/>
+ </g>
+ <g stroke="#64dcff" stroke-width="1.5" fill="#acffff"><path fill="none" d="M90 -128l74 -58h117M-101 26l-68 -45h-119M102 131l60 55h108"/><circle cx="90" cy="-128" r="4"/><circle cx="-101" cy="26" r="4"/><circle cx="102" cy="131" r="4"/></g>
+ <g font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#b6e3ff" letter-spacing="2"><text x="166" y="-198">ANALYTICS</text><text x="-288" y="-31">TRANSFORM</text><text x="169" y="174">INGEST</text></g>
+</g></svg>

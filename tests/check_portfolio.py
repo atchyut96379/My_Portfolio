@@ -11,29 +11,28 @@ not_found = (SITE_ROOT / "404.html").read_text(encoding="utf-8")
 
 required = [
     "Andrapalli Atchyutarao | Data Engineer | Azure, GCP &amp; Data Orchestration",
-    "Data Engineer with expertise in Azure, Google Cloud, Python, SQL, PySpark, Dagster and Apache Airflow, building reliable cloud data pipelines and analytics platforms.",
-    "Data Engineer | Azure &amp; GCP | Data Orchestration",
-    "Open to Career Opportunities",
-    "Download Resume",
-    "View Resume",
-    "View Experience",
-    "Explore Projects",
-    "Building Reliable Data Platforms",
+    "Cloud Data <br>",
+    "Open to opportunities",
+    "Download résumé",
+    "View résumé",
+    "Explore projects",
+    "8+ years of IT experience",
+    "open to international roles",
+    "assets/pipeline.svg",
     "Veritas Communications Private Limited",
     "Retail Order Fulfillment Lakehouse",
-    "Automated Food Delivery Data Ingestion",
-    "Let's Connect",
+    "Daily food delivery ingestion",
+    "Let’s talk data engineering.",
     "assets/resume/Andrapalli_Atchyutarao_Data_Engineer.pdf",
-    "India",
-    "id=\"lakehouse\"",
-    "View Source Code",
-    "View Documentation",
-    "View Sample Output",
-    "ORDERS_FILE_NOT_FOUND",
-    "On-Time Delivery Rate – Delivered Orders Only",
+    'id="lakehouse"',
+    "View source",
+    "Documentation",
+    "Sample output",
+    "CopyOrdersToParquet",
+    "Only delivered orders with both timestamps",
     "Sample results",
-    "Finance and fulfillment",
-    "Databricks Bronze",
+    "Recovery test",
+    "Databricks Auto Loader",
     "Current role",
 ]
 
@@ -79,6 +78,10 @@ forbidden = [
 ]
 
 errors = []
+for name in ("executive-revenue.png", "fulfillment-operations.png", "data-reliability.png"):
+    for image in (SITE_ROOT / "assets").rglob(name):
+        errors.append(f"Removed Power BI image in public assets: {image}")
+
 for item in required:
     if item not in html:
         errors.append(f"Missing required content: {item}")
@@ -97,6 +100,7 @@ if "/My_Portfolio/css/styles.css" not in not_found and "<style>" not in not_foun
     errors.append("404 page is missing stylesheet delivery")
 
 for path in [
+    SITE_ROOT / "assets" / "pipeline.svg",
     SITE_ROOT / "assets" / "resume" / "Andrapalli_Atchyutarao_Data_Engineer.pdf",
     SITE_ROOT / "assets" / "og-image.png",
     SITE_ROOT / "assets" / "fonts" / "Manrope.woff2",
@@ -128,11 +132,11 @@ for image_path in [
 
 if "#1d4ed8" not in css.lower() or "[data-theme=\"dark\"]" not in css:
     errors.append("Design tokens for light and dark themes are missing")
-if "#070d1a" not in css.lower() or "#0891b2" not in css.lower():
-    errors.append("V2.2 theme tokens are missing")
+if "#070e1d" not in css.lower() or "#50e1ee" not in css.lower():
+    errors.append("V3 theme tokens are missing")
 
-if "portfolio-theme" not in js or "ArrowRight" not in js:
-    errors.append("Theme persistence or gallery keyboard navigation is missing")
+if "portfolio-theme" not in js or "ORDERS_FILE_NOT_FOUND" not in js:
+    errors.append("Theme persistence or file handling example is missing")
 
 if errors:
     print("Portfolio checks failed:")

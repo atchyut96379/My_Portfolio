@@ -1,6 +1,7 @@
 from pathlib import Path
 import shutil
 import sys
+import tempfile
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DIST = PROJECT_ROOT / "dist"
@@ -23,6 +24,7 @@ ALLOW_DIRS = [
 ]
 ALLOW_ASSET_FILES = [
     "assets/og-image.png",
+    "assets/pipeline.svg",
 ]
 
 
@@ -52,6 +54,7 @@ def copy_dir(relative: str) -> None:
 def inline_css(html_name: str, css_href: str) -> None:
     html_path = DIST / html_name
     css = (DIST / "css" / "styles.css").read_text(encoding="utf-8")
+    css = css.replace("../assets/fonts/", "assets/fonts/" if html_name == "index.html" else "/My_Portfolio/assets/fonts/")
     html = html_path.read_text(encoding="utf-8")
     html = html.replace(f'<link rel="preload" href="{css_href}" as="style">\n  ', "")
     html = html.replace(
@@ -62,6 +65,10 @@ def inline_css(html_name: str, css_href: str) -> None:
 
 
 def main() -> None:
+    global DIST
+    if "--preview" in sys.argv:
+        (PROJECT_ROOT / "review" / "screenshots").mkdir(parents=True, exist_ok=True)
+        DIST = Path(tempfile.mkdtemp(prefix="portfolio-v3-", dir=PROJECT_ROOT / "review" / "screenshots")) / "site"
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
