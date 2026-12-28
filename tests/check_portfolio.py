@@ -1,51 +1,74 @@
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-html = (ROOT / "index.html").read_text(encoding="utf-8")
-css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
-js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import PROJECT_ROOT, SITE_ROOT
+
+html = (SITE_ROOT / "index.html").read_text(encoding="utf-8")
+css = (SITE_ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+js = (SITE_ROOT / "js" / "main.js").read_text(encoding="utf-8")
+not_found = (SITE_ROOT / "404.html").read_text(encoding="utf-8")
 
 required = [
-    "Andrapalli Atchyutarao | Azure Data Engineer | ADF, Databricks, PySpark &amp; SQL",
-    "Azure Data Engineer specializing in Azure Data Factory, ADLS Gen2, Databricks, PySpark, SQL, Delta Lake, ETL/ELT pipelines, data quality, and production delivery.",
-    "Azure Data Engineer | Python | SQL | PySpark | Azure Data Factory | Databricks | Data Pipelines",
-    "Building reliable Azure data platforms, ETL/ELT pipelines, and production-ready analytics solutions.",
+    "Andrapalli Atchyutarao | Data Engineer | Azure, GCP &amp; Data Orchestration",
+    "Data Engineer with expertise in Azure, Google Cloud, Python, SQL, PySpark, Dagster and Apache Airflow, building reliable cloud data pipelines and analytics platforms.",
+    "Data Engineer | Azure &amp; GCP | Data Orchestration",
     "Open to Career Opportunities",
     "Download Resume",
+    "View Resume",
     "View Experience",
     "Explore Projects",
-    "Contact Me",
-    "Open to Azure Data Engineer and Forward Deployed Engineer opportunities focused on cloud data platforms, pipelines, and production delivery.",
-    "Andrapalli_Atchyutarao_Data_Engineer.pdf",
-    "Cognizant Technology Solutions India Pvt. Ltd.",
-    "IKEA IT – People Platform ESG",
-    "Azure Data Factory",
-    "retail-order-fulfillment-lakehouse",
-    "atchyut2025@gmail.com",
-    "+91 9959469644",
+    "Building Reliable Data Platforms",
+    "Veritas Communications Private Limited",
+    "Retail Order Fulfillment Lakehouse",
+    "Automated Food Delivery Data Ingestion",
+    "Let's Connect",
+    "assets/resume/Andrapalli_Atchyutarao_Data_Engineer.pdf",
     "India",
+    "id=\"lakehouse\"",
+    "View Source Code",
+    "View Documentation",
+    "View Sample Output",
+    "ORDERS_FILE_NOT_FOUND",
+    "On-Time Delivery Rate – Delivered Orders Only",
+    "Portfolio visualization",
+    "Databricks Bronze",
+    "Current role",
 ]
 
 forbidden = [
     "Germany",
     "EU Blue Card",
     "visa sponsorship",
-    "employer-sponsored",
-    "work authorization",
-    "relocation",
-    "European job market",
+    "ATS-friendly resume download",
+    "dbt",
+    "MyGate Society",
+    "Gate Pass System",
+    "Apartment Management",
+    "Independent product engineering",
     "Vedhansh",
     "Aangan",
-    "Puja Store",
-    "AIOps Platform",
-    "AI Chatbot Backend",
-    "Independent products",
-    "Multi-tenant SaaS",
+    "AI Chatbot",
+    "id=\"products\"",
+    "id=\"ai\"",
+    "Verified employment history from the current resume",
+    "Only skills supported by the resume",
+    "Primary showcase",
+    "Secondary section",
+    "Listed validity",
+    "Current status unverified",
+    "50+",
+    "SitusAMC",
+    "IKEA",
+    "Bloomberg",
+    "React",
+    "Next.js",
+    "Architecture proposal",
+    "does not include an implementation",
+    "Microsoft Fabric",
 ]
 
 errors = []
-
 for item in required:
     if item not in html:
         errors.append(f"Missing required content: {item}")
@@ -53,26 +76,57 @@ for item in required:
 lowered = html.lower()
 for item in forbidden:
     if item.lower() in lowered:
-        errors.append(f"Forbidden or off-focus content found: {item}")
+        errors.append(f"Forbidden or removed content found: {item}")
 
-resume = ROOT / "assets" / "Andrapalli_Atchyutarao_Data_Engineer.pdf"
-if not resume.exists() or resume.stat().st_size < 1000:
-    errors.append("Resume PDF is missing or too small")
+if "Bronze" in html and "M260 232 H419" in html:
+    errors.append("Lakehouse diagram still uses the old parallel Bronze/Silver/Gold layout")
+
+if "/My_Portfolio/" not in not_found or "/My_Portfolio/favicon.svg" not in not_found:
+    errors.append("404 page is missing GitHub Pages base paths")
+if "/My_Portfolio/css/styles.css" not in not_found and "<style>" not in not_found:
+    errors.append("404 page is missing stylesheet delivery")
 
 for path in [
-    ROOT / "css" / "styles.css",
-    ROOT / "js" / "main.js",
-    ROOT / "robots.txt",
-    ROOT / "sitemap.xml",
+    SITE_ROOT / "assets" / "resume" / "Andrapalli_Atchyutarao_Data_Engineer.pdf",
+    SITE_ROOT / "assets" / "images" / "projects" / "executive-revenue.png",
+    SITE_ROOT / "assets" / "images" / "projects" / "fulfillment-operations.png",
+    SITE_ROOT / "assets" / "images" / "projects" / "data-reliability.png",
+    SITE_ROOT / "assets" / "og-image.png",
+    SITE_ROOT / "assets" / "fonts" / "Manrope.woff2",
+    SITE_ROOT / "assets" / "fonts" / "JetBrainsMono-Medium.woff2",
+    SITE_ROOT / "css" / "styles.css",
+    SITE_ROOT / "js" / "main.js",
+    SITE_ROOT / "robots.txt",
+    SITE_ROOT / "sitemap.xml",
+    SITE_ROOT / "favicon.svg",
+    SITE_ROOT / "favicon.ico",
+    SITE_ROOT / "data-analysis-demo" / "analyze.py",
+    SITE_ROOT / "data-analysis-demo" / "output" / "summary_chart.png",
+    SITE_ROOT / "data-analysis-demo" / "output" / "report.txt",
 ]:
     if not path.exists():
-        errors.append(f"Missing file: {path.relative_to(ROOT)}")
+        errors.append(f"Missing file: {path}")
 
-if 'data-theme="dark"' not in css and "[data-theme=\"dark\"]" not in css:
-    errors.append("Dark theme styles are missing")
+pdf = (SITE_ROOT / "assets" / "resume" / "Andrapalli_Atchyutarao_Data_Engineer.pdf").read_bytes()[:8]
+if b"%PDF" not in pdf:
+    errors.append("Resume file is not a PDF")
 
-if "portfolio-theme" not in js:
-    errors.append("Theme persistence script is missing")
+for image_path in [
+    SITE_ROOT / "assets" / "og-image.png",
+    SITE_ROOT / "assets" / "images" / "projects" / "executive-revenue.png",
+    SITE_ROOT / "data-analysis-demo" / "output" / "summary_chart.png",
+]:
+    data = image_path.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        errors.append(f"Image is not a valid PNG: {image_path.name}")
+
+if "#1d4ed8" not in css.lower() or "[data-theme=\"dark\"]" not in css:
+    errors.append("Design tokens for light and dark themes are missing")
+if "#070d1a" not in css.lower() or "#0891b2" not in css.lower():
+    errors.append("V2.2 theme tokens are missing")
+
+if "portfolio-theme" not in js or "ArrowRight" not in js:
+    errors.append("Theme persistence or gallery keyboard navigation is missing")
 
 if errors:
     print("Portfolio checks failed:")
@@ -80,4 +134,5 @@ if errors:
         print(f"- {error}")
     sys.exit(1)
 
-print("Portfolio checks passed.")
+print(f"Portfolio checks passed for {SITE_ROOT}.")
+print(f"Project root: {PROJECT_ROOT}")

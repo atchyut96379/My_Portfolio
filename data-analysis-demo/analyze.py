@@ -81,9 +81,10 @@ def write_chart(stats: dict, path: Path) -> bool:
         regions = list(stats["by_region"].keys())
         values = list(stats["by_region"].values())
 
-        plt.figure(figsize=(8, 4))
-        plt.bar(regions, values, color=["#2563eb", "#16a34a", "#dc2626", "#ca8a04"])
-        plt.title("Revenue by Region")
+        plt.figure(figsize=(8, 4.5))
+        plt.bar(regions, values, color=["#1d4ed8", "#0891b2", "#0f766e", "#ca8a04"])
+        plt.title("Sales Revenue by Region")
+        plt.xlabel("Region")
         plt.ylabel("Revenue ($)")
         plt.tight_layout()
         plt.savefig(path, dpi=120)
